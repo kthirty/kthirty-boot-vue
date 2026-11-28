@@ -24,6 +24,11 @@ function filterOption(input: string, option?: { label?: string }) {
 
 const [Form, formApi] = useVbenForm({
   layout: 'vertical',
+  commonConfig: {
+    componentProps: {
+      class: 'w-full',
+    },
+  },
   schema: [
     {
       component: 'Select',
@@ -31,6 +36,7 @@ const [Form, formApi] = useVbenForm({
       label: $t('flowable.task.processDefinition'),
       rules: 'required',
       componentProps: {
+        class: 'w-full',
         options: [],
         showSearch: true,
         filterOption,
@@ -54,6 +60,7 @@ function syncProcessField() {
     {
       fieldName: 'processDefinitionKey',
       componentProps: {
+        class: 'w-full',
         options: procDefOptions.value,
         disabled: !!presetKey.value,
         showSearch: true,
