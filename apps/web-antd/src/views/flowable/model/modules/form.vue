@@ -12,7 +12,7 @@ import { BpmnDesigner } from 'kthirty-bpmn-vue3';
 
 import { getModel, saveModel } from '../api';
 
-import 'kthirty-bpmn-vue3/dist/style.css';
+import 'kthirty-bpmn-vue3/css'
 
 const emit = defineEmits(['success', 'close']);
 

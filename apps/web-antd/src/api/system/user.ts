@@ -36,3 +36,13 @@ export async function updateUser(data: SystemUserApi.SystemUser) {
 export async function deleteUser(id: string) {
   return await requestClient.delete(`/sys/user/remove/${id}`);
 }
+
+export async function getUserInfo(id: string) {
+  return await requestClient.get<SystemUserApi.SystemUser>(
+    `/sys/user/getInfo/${id}`,
+  );
+}
+
+export async function saveUserAuth(data: Recordable<any>) {
+  return await requestClient.post('/sys/user/saveUserAuth', data);
+}

@@ -89,10 +89,37 @@
     "auth": {
       "dept": "Department",
       "post": "Post",
-      "isMain": "Is Main",
+      "deptPost": "Department & Post",
+      "isMain": "Main Post",
       "role": "Role",
-      "roleCode": "Role Code"
+      "roleCode": "Role Code",
+      "saveSuccess": "Authorization saved"
     }
+  },
+  "post": {
+    "title": "Post Management",
+    "list": "Post List",
+    "name": "Post",
+    "postName": "Post Name",
+    "parentPost": "Parent Post",
+    "code": "Post Code",
+    "sort": "Sort",
+    "status": "Status",
+    "description": "Description",
+    "createTime": "Created At",
+    "operation": "Actions",
+    "appendChild": "Add Child",
+    "batchDelete": "Batch Delete",
+    "batchDeleting": "Deleting...",
+    "batchDeleteConfirm": "Delete {0} selected post(s)?",
+    "batchDeleteBlocked": "Selected posts have children and cannot be deleted",
+    "batchDeletePartial": "Skipped posts with children; only leaf nodes will be deleted",
+    "batchEnable": "Batch Enable",
+    "batchDisable": "Batch Disable",
+    "batchStatus": "Batch Update Status",
+    "batchStatusConfirm": "Set {0} selected post(s) to [{1}]?",
+    "batchStatusSuccess": "Batch updated to {0}",
+    "noSelection": "Please select at least one post"
   },
   "dict": {
     "name": "Name",

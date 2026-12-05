@@ -2,13 +2,13 @@ import type { Recordable } from '@vben/types';
 
 import type { VxeUIExport } from '#/adapter/vxe-table';
 
-import { h } from 'vue';
+import { h, unref } from 'vue';
 
 import { IconifyIcon } from '@vben/icons';
 import { $t, $te } from '@vben/locales';
 import { get, isFunction, isString } from '@vben/utils';
 
-import { Button, Popconfirm, Switch, Tag } from 'ant-design-vue';
+import { Button, Popconfirm, Switch, Tag, TreeSelect } from 'ant-design-vue';
 
 function addSwitch(vxeUI: VxeUIExport) {
   vxeUI.renderer.add('CellSwitch', {
@@ -191,6 +191,27 @@ function addCellOperation(vxeUI: VxeUIExport) {
   });
 }
 
+function addCellTreeSelect(vxeUI: VxeUIExport) {
+  vxeUI.renderer.add('CellTreeSelect', {
+    renderTableDefault({ props }, { column, row }) {
+      const field = column.field;
+      const treeData = unref(props?.treeData) ?? [];
+      return h(TreeSelect, {
+        allowClear: true,
+        class: 'w-full',
+        fieldNames: props?.fieldNames,
+        getPopupContainer: props?.getPopupContainer,
+        treeData,
+        treeDefaultExpandAll: props?.treeDefaultExpandAll,
+        value: row[field],
+        'onUpdate:value': (val: string) => {
+          row[field] = val;
+        },
+      });
+    },
+  });
+}
+
 function addTag(vxeUI: VxeUIExport) {
   // 单元格渲染： Tag
   vxeUI.renderer.add('CellTag', {
@@ -224,5 +245,6 @@ export function addRenderer(vxeUI: VxeUIExport) {
   });
   addSwitch(vxeUI);
   addCellOperation(vxeUI);
+  addCellTreeSelect(vxeUI);
   addTag(vxeUI);
 }

@@ -98,10 +98,37 @@
     "auth": {
       "dept": "部门",
       "post": "岗位",
+      "deptPost": "部门岗位",
       "isMain": "是否主岗位",
       "role": "角色",
-      "roleCode": "角色编码"
+      "roleCode": "角色编码",
+      "saveSuccess": "授权保存成功"
     }
+  },
+  "post": {
+    "title": "岗位管理",
+    "list": "岗位列表",
+    "name": "岗位",
+    "postName": "岗位名称",
+    "parentPost": "上级岗位",
+    "code": "岗位编码",
+    "sort": "排序",
+    "status": "状态",
+    "description": "描述",
+    "createTime": "创建时间",
+    "operation": "操作",
+    "appendChild": "新增下级",
+    "batchDelete": "批量删除",
+    "batchDeleting": "正在批量删除...",
+    "batchDeleteConfirm": "确定删除选中的 {0} 条岗位吗？",
+    "batchDeleteBlocked": "所选岗位均包含下级，无法删除",
+    "batchDeletePartial": "已跳过含下级的岗位，仅删除可删除项",
+    "batchEnable": "批量启用",
+    "batchDisable": "批量禁用",
+    "batchStatus": "批量修改状态",
+    "batchStatusConfirm": "确定将选中的 {0} 条岗位设为【{1}】吗？",
+    "batchStatusSuccess": "已批量设为{0}",
+    "noSelection": "请先选择岗位"
   },
   "title": "系统管理",
   "dict": {
