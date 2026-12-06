@@ -6,7 +6,7 @@ import type {
 import type { SystemPostApi } from '#/api/system/post';
 
 import { Page, useVbenModal } from '@vben/common-ui';
-import { Plus } from '@vben/icons';
+import { IconifyIcon, Plus } from '@vben/icons';
 
 import { Button, message, Modal, Space } from 'ant-design-vue';
 
@@ -198,18 +198,27 @@ async function refreshGrid() {
     <FormModal @success="refreshGrid" />
     <Grid :table-title="$t('system.post.list')">
       <template #toolbar-tools>
-        <Space wrap>
+        <Space wrap :size="12">
           <Button type="primary" @click="onCreate">
             <Plus class="size-5" />
             {{ $t('ui.actionTitle.create', [$t('system.post.name')]) }}
           </Button>
           <Button danger @click="onBatchDelete">
+            <IconifyIcon class="size-5" icon="lucide:trash-2" />
             {{ $t('system.post.batchDelete') }}
           </Button>
-          <Button @click="onBatchStatus('1')">
+          <Button
+            class="!border-[#95de64] !text-[#389e0d] hover:!border-[#52c41a] hover:!bg-[#f6ffed] hover:!text-[#52c41a]"
+            @click="onBatchStatus('1')"
+          >
+            <IconifyIcon class="size-5" icon="lucide:circle-check" />
             {{ $t('system.post.batchEnable') }}
           </Button>
-          <Button @click="onBatchStatus('0')">
+          <Button
+            class="!border-[#ffd591] !text-[#d46b08] hover:!border-[#fa8c16] hover:!bg-[#fff7e6] hover:!text-[#fa8c16]"
+            @click="onBatchStatus('0')"
+          >
+            <IconifyIcon class="size-5" icon="lucide:ban" />
             {{ $t('system.post.batchDisable') }}
           </Button>
         </Space>

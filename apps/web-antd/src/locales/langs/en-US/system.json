@@ -63,7 +63,13 @@
     "setPermissions": "Permissions",
     "authorize": "Authorize",
     "roleCode": "Role Code",
-    "description": "Description"
+    "description": "Description",
+    "grantUser": "Grant to Users",
+    "grantUserTitle": "Grant Roles to Users",
+    "grantUserSuccess": "Granted successfully",
+    "noSelection": "Select roles first",
+    "noUserSelection": "Select users to grant",
+    "selectedRoles": "Selected roles"
   },
   "user": {
     "title": "User Management",

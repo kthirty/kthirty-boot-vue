@@ -89,12 +89,9 @@ export function useColumns(
         },
         name: 'CellOperation',
         options: [
-          {
-            code: 'append',
-            text: '新增下级',
-          },
-          'edit', // 默认的编辑按钮
-          'delete', // 默认的删除按钮
+          { code: 'append', icon: 'lucide:plus', text: '新增下级' },
+          { code: 'edit', icon: 'lucide:square-pen' },
+          { code: 'delete', icon: 'lucide:trash-2' },
         ],
       },
       field: 'operation',
@@ -102,7 +99,7 @@ export function useColumns(
       headerAlign: 'center',
       showOverflow: false,
       title: $t('system.menu.operation'),
-      width: 200,
+      width: 250,
     },
   ];
 }

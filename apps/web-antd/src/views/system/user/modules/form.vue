@@ -34,7 +34,7 @@ const [Drawer, drawerApi] = useVbenDrawer({
   async onConfirm() {
     const { valid } = await formApi.validate();
     if (!valid) return;
-    const values = await formApi.getValues();
+    const { repeatPassword: _, ...values } = await formApi.getValues();
     drawerApi.lock();
     (id.value ? updateUser({ id: id.value, ...values }) : createUser(values))
       .then(() => {

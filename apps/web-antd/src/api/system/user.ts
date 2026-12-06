@@ -26,11 +26,11 @@ export async function getUserPage(params: Recordable<any>) {
 }
 
 export async function createUser(data: SystemUserApi.SystemUser) {
-  return await requestClient.post('/sys/user/save', { data });
+  return await requestClient.post('/sys/user/save', data);
 }
 
 export async function updateUser(data: SystemUserApi.SystemUser) {
-  return await requestClient.put('/sys/user/update', { data });
+  return await requestClient.put('/sys/user/update', data);
 }
 
 export async function deleteUser(id: string) {

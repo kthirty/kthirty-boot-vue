@@ -137,11 +137,11 @@ const [Grid, gridApi] = useVbenVxeGrid({
       },
       {
         align: 'center',
-        width: 80,
+        width: 100,
         cellRender: {
           name: 'CellOperation',
           attrs: { onClick: onPostActionClick },
-          options: ['delete'],
+          options: [{ code: 'delete', icon: 'lucide:trash-2' }],
         },
         field: 'operation',
         title: $t('system.user.operation'),

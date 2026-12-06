@@ -27,13 +27,16 @@ export function useColumns<T = SystemDictApi.DictType>(
           nameTitle: $t('system.dict.name'),
           onClick: onActionClick,
         },
-        options: ['edit', 'delete'],
+        options: [
+          { code: 'edit', icon: 'lucide:square-pen' },
+          { code: 'delete', icon: 'lucide:trash-2' },
+        ],
         name: 'CellOperation',
       },
       field: 'operation',
       fixed: 'right',
       title: $t('system.role.operation'),
-      width: 130,
+      width: 170,
     },
   ];
 }
@@ -62,13 +65,16 @@ export function useSubColumns(
           nameTitle: $t('system.dict.name'),
           onClick: onActionClick,
         },
-        options: ['edit', 'delete'],
+        options: [
+          { code: 'edit', icon: 'lucide:square-pen' },
+          { code: 'delete', icon: 'lucide:trash-2' },
+        ],
         name: 'CellOperation',
       },
       field: 'operation',
       fixed: 'right',
       title: $t('system.dict.subOperation'),
-      width: 130,
+      width: 170,
     },
   ];
 }

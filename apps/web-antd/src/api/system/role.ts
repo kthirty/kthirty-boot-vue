@@ -72,7 +72,13 @@ async function updateRolePermissions(
   });
 }
 
+/** 把一个角色授给多个用户，已有关联会被后端跳过 */
+async function addRoleUsers(roleId: string, userIds: string[]) {
+  return requestClient.post('/sys/role/addLink', { roleId, userIds });
+}
+
 export {
+  addRoleUsers,
   createRole,
   deleteRole,
   getRoleAllList,

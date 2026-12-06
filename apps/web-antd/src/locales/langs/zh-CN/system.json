@@ -72,7 +72,13 @@
     "permissions": "权限",
     "setPermissions": "授权",
     "roleCode": "角色编码",
-    "authorize": "授权"
+    "authorize": "授权",
+    "grantUser": "授予用户",
+    "grantUserTitle": "批量授予用户",
+    "grantUserSuccess": "授权成功",
+    "noSelection": "请先选择角色",
+    "noUserSelection": "请选择要授予的用户",
+    "selectedRoles": "已选角色"
   },
   "user": {
     "title": "用户管理",

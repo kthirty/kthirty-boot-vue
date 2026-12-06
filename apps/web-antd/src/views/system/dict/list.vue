@@ -209,9 +209,9 @@ function onSubCreate() {
         <SubGrid :table-title="$t('system.dict.subTitle')">
           <template #toolbar-tools>
             <Button
+              v-show="currentDictType?.code"
               type="primary"
               @click="onSubCreate"
-              v-show="currentDictType?.code"
             >
               <Plus class="size-5" />
               {{ $t('ui.actionTitle.create', [$t('system.dict.subTitle')]) }}

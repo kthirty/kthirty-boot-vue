@@ -152,7 +152,7 @@ const [AuthDrawer, authDrawerApi] = useVbenDrawer({
       </Spin>
     </div>
     <div class="flex-1 overflow-y-auto p-4">
-      <FormDrawer />
+      <FormDrawer @success="onRefresh" />
       <AuthDrawer @success="onRefresh" />
       <Grid :table-title="$t('system.user.list')">
         <template #toolbar-tools>

@@ -150,11 +150,13 @@ export function useColumns(
         options: [
           {
             code: 'append',
+            icon: 'lucide:plus',
             text: $t('system.post.appendChild'),
           },
-          'edit',
+          { code: 'edit', icon: 'lucide:square-pen' },
           {
             code: 'delete',
+            icon: 'lucide:trash-2',
             disabled: (row: SystemPostApi.SystemPost) => {
               return !!(row.children && row.children.length > 0);
             },
@@ -166,7 +168,7 @@ export function useColumns(
       headerAlign: 'center',
       showOverflow: false,
       title: $t('system.post.operation'),
-      width: 200,
+      width: 250,
     },
   ];
 }

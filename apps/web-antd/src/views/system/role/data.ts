@@ -94,6 +94,7 @@ export function useColumns<T = SystemRoleApi.SystemRole>(
   onStatusChange?: (newStatus: any, row: T) => PromiseLike<boolean | undefined>,
 ): VxeTableGridOptions['columns'] {
   return [
+    { type: 'checkbox', width: 40, fixed: 'left', align: 'center' },
     {
       field: 'name',
       title: $t('system.role.roleName'),
@@ -132,16 +133,20 @@ export function useColumns<T = SystemRoleApi.SystemRole>(
           onClick: onActionClick,
         },
         options: [
-          { text: $t('system.role.authorize'), code: 'authorize' },
-          'edit',
-          'delete',
+          {
+            code: 'authorize',
+            icon: 'lucide:shield-check',
+            text: $t('system.role.authorize'),
+          },
+          { code: 'edit', icon: 'lucide:square-pen' },
+          { code: 'delete', icon: 'lucide:trash-2' },
         ],
         name: 'CellOperation',
       },
       field: 'operation',
       fixed: 'right',
       title: $t('system.role.operation'),
-      width: 160,
+      width: 230,
     },
   ];
 }

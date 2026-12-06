@@ -8,9 +8,9 @@ import type {
 import type { SystemRoleApi } from '#/api';
 
 import { Page, useVbenDrawer } from '@vben/common-ui';
-import { Plus } from '@vben/icons';
+import { IconifyIcon, Plus } from '@vben/icons';
 
-import { Button, message, Modal } from 'ant-design-vue';
+import { Button, message, Modal, Space } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 import { deleteRole, getRoleList, updateRole } from '#/api';
@@ -19,6 +19,7 @@ import { $t } from '#/locales';
 import { useColumns, useGridFormSchema } from './data';
 import AuthConfig from './modules/auth-config.vue';
 import Form from './modules/form.vue';
+import GrantUser from './modules/grant-user.vue';
 
 const [FormDrawer, formDrawerApi] = useVbenDrawer({
   connectedComponent: Form,
@@ -29,6 +30,33 @@ const [AuthConfigDrawer, authConfigDrawerApi] = useVbenDrawer({
   connectedComponent: AuthConfig,
   destroyOnClose: true,
 });
+
+const [GrantUserDrawer, grantUserDrawerApi] = useVbenDrawer({
+  connectedComponent: GrantUser,
+  destroyOnClose: true,
+});
+
+function getCheckboxRows() {
+  return (
+    (gridApi.grid?.getCheckboxRecords() as
+      | SystemRoleApi.SystemRole[]
+      | undefined) ?? []
+  ).filter((row) => row.id);
+}
+
+function onGrantUsers() {
+  const rows = getCheckboxRows();
+  if (!rows.length) {
+    message.warning($t('system.role.noSelection'));
+    return;
+  }
+  grantUserDrawerApi
+    .setData({
+      roleIds: rows.map((row) => row.id),
+      roleNames: rows.map((row) => row.name),
+    })
+    .open();
+}
 
 const [Grid, gridApi] = useVbenVxeGrid({
   formOptions: {
@@ -166,12 +194,22 @@ function onCreate() {
   <Page auto-content-height>
     <FormDrawer @success="onRefresh" />
     <AuthConfigDrawer />
+    <GrantUserDrawer />
     <Grid :table-title="$t('system.role.list')">
       <template #toolbar-tools>
-        <Button type="primary" @click="onCreate">
-          <Plus class="size-5" />
-          {{ $t('ui.actionTitle.create', [$t('system.role.name')]) }}
-        </Button>
+        <Space wrap :size="12">
+          <Button type="primary" @click="onCreate">
+            <Plus class="size-5" />
+            {{ $t('ui.actionTitle.create', [$t('system.role.name')]) }}
+          </Button>
+          <Button
+            class="!border-[#91caff] !text-[#0958d9] hover:!border-[#1677ff] hover:!bg-[#e6f4ff] hover:!text-[#1677ff]"
+            @click="onGrantUsers"
+          >
+            <IconifyIcon class="size-5" icon="lucide:user-plus" />
+            {{ $t('system.role.grantUser') }}
+          </Button>
+        </Space>
       </template>
     </Grid>
   </Page>

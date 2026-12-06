@@ -61,16 +61,20 @@ export function useColumns<T = SystemUserApi.SystemUser>(
           onClick: onActionClick,
         },
         options: [
-          { text: $t('system.user.authorize'), code: 'authorize' },
-          'edit',
-          'delete',
+          {
+            code: 'authorize',
+            icon: 'lucide:shield-check',
+            text: $t('system.user.authorize'),
+          },
+          { code: 'edit', icon: 'lucide:square-pen' },
+          { code: 'delete', icon: 'lucide:trash-2' },
         ],
         name: 'CellOperation',
       },
       field: 'operation',
       fixed: 'right',
       title: $t('system.user.operation'),
-      width: 160,
+      width: 230,
     },
   ];
 }

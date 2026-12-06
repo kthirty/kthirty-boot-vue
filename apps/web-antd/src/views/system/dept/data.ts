@@ -147,13 +147,11 @@ export function useColumns(
         },
         name: 'CellOperation',
         options: [
+          { code: 'append', icon: 'lucide:plus', text: '新增下级' },
+          { code: 'edit', icon: 'lucide:square-pen' },
           {
-            code: 'append',
-            text: '新增下级',
-          },
-          'edit', // 默认的编辑按钮
-          {
-            code: 'delete', // 默认的删除按钮
+            code: 'delete',
+            icon: 'lucide:trash-2',
             disabled: (row: SystemDeptApi.SystemDept) => {
               return !!(row.children && row.children.length > 0);
             },
@@ -165,7 +163,7 @@ export function useColumns(
       headerAlign: 'center',
       showOverflow: false,
       title: $t('system.dept.operation'),
-      width: 200,
+      width: 250,
     },
   ];
 }

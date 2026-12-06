@@ -8,7 +8,15 @@ import { IconifyIcon } from '@vben/icons';
 import { $t, $te } from '@vben/locales';
 import { get, isFunction, isString } from '@vben/utils';
 
-import { Button, Popconfirm, Switch, Tag, TreeSelect } from 'ant-design-vue';
+import {
+  Button,
+  Dropdown,
+  Modal,
+  Popconfirm,
+  Switch,
+  Tag,
+  TreeSelect,
+} from 'ant-design-vue';
 
 function addSwitch(vxeUI: VxeUIExport) {
   vxeUI.renderer.add('CellSwitch', {
@@ -40,6 +48,27 @@ function addSwitch(vxeUI: VxeUIExport) {
       return h(Switch, finallyProps);
     },
   });
+}
+
+/** 点名的 code 进更多；其余按 maxCount 外露，超出的也进更多。都不传则全部外露。 */
+function splitCellOperations(
+  operations: Array<Recordable<any>>,
+  moreCodes: string[] | undefined,
+  maxCount: number | undefined,
+) {
+  const moreCodeSet = new Set(moreCodes);
+  const hasMax = typeof maxCount === 'number' && Number.isFinite(maxCount);
+  const limit = hasMax ? Math.max(0, maxCount) : Number.POSITIVE_INFINITY;
+  const visible: Array<Recordable<any>> = [];
+  for (const opt of operations) {
+    if (moreCodeSet.has(opt.code) || visible.length >= limit) continue;
+    visible.push(opt);
+  }
+  const visibleSet = new Set(visible);
+  return {
+    folded: operations.filter((opt) => !visibleSet.has(opt)),
+    visible,
+  };
 }
 
 function addCellOperation(vxeUI: VxeUIExport) {
@@ -116,7 +145,7 @@ function addCellOperation(vxeUI: VxeUIExport) {
               const content = [];
               if (opt.icon) {
                 content.push(
-                  h(IconifyIcon, { class: 'size-5', icon: opt.icon }),
+                  h(IconifyIcon, { class: 'mr-1 size-4', icon: opt.icon }),
                 );
               }
               content.push(opt.text);
@@ -176,9 +205,66 @@ function addCellOperation(vxeUI: VxeUIExport) {
         );
       }
 
-      const btns = operations.map((opt) =>
+      const moreCodes = isFunction(attrs?.moreCodes)
+        ? attrs.moreCodes(row)
+        : attrs?.moreCodes;
+      const maxCount = isFunction(attrs?.maxCount)
+        ? attrs.maxCount(row)
+        : attrs?.maxCount;
+      const { folded, visible } = splitCellOperations(
+        operations,
+        Array.isArray(moreCodes) ? moreCodes : undefined,
+        maxCount,
+      );
+      const btns = visible.map((opt) =>
         opt.code === 'delete' ? renderConfirm(opt) : renderBtn(opt),
       );
+      if (folded.length > 0) {
+        const moreText = isFunction(attrs?.moreText)
+          ? attrs.moreText(row)
+          : (attrs?.moreText ?? $t('common.more'));
+        btns.push(
+          h(
+            Dropdown,
+            {
+              getPopupContainer: () => document.body,
+              menu: {
+                items: folded.map((opt, index) => ({
+                  danger: opt.danger,
+                  disabled: opt.disabled,
+                  icon: opt.icon
+                    ? h(IconifyIcon, { class: 'size-4', icon: opt.icon })
+                    : undefined,
+                  key: String(index),
+                  label: opt.text,
+                })),
+                onClick: ({ key }: { key: number | string }) => {
+                  const opt = folded[Number(key)];
+                  if (!opt) return;
+                  if (opt.code === 'delete') {
+                    Modal.confirm({
+                      content: $t('ui.actionMessage.deleteConfirm', [
+                        row[attrs?.nameField || 'name'],
+                      ]),
+                      onOk: () => attrs?.onClick?.({ code: opt.code, row }),
+                      title: $t('ui.actionTitle.delete', [
+                        attrs?.nameTitle || '',
+                      ]),
+                    });
+                    return;
+                  }
+                  attrs?.onClick?.({ code: opt.code, row });
+                },
+              },
+              trigger: ['click'],
+            },
+            {
+              default: () =>
+                renderBtn({ ...defaultProps, text: moreText }, false),
+            },
+          ),
+        );
+      }
       return h(
         'div',
         {
