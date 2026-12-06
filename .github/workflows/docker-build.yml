@@ -1,0 +1,68 @@
+name: Build, Push & Deploy
+
+on:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: kthirty/kthirty-boot-vue
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      short_sha: ${{ steps.vars.outputs.short_sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set variables
+        id: vars
+        run: echo "short_sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:sha-${{ steps.vars.outputs.short_sha }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout deploy repo
+        uses: actions/checkout@v4
+        with:
+          repository: kthirty/kthirty-deploy
+          token: ${{ secrets.DEPLOY_TOKEN }}
+          path: deploy
+
+      - name: Update frontend image tag in deploy repo
+        env:
+          TAG: sha-${{ needs.build.outputs.short_sha }}
+        run: |
+          cd deploy
+          sed -i "/newName: ghcr.io\/kthirty\/kthirty-boot-vue$/,+1 s/newTag:.*/newTag: ${TAG}/" flux/clusters/prod/app/kustomization.yaml
+          git config user.name "kthirty-bot"
+          git config user.email "bot@kthirty.local"
+          git add flux/clusters/prod/app/kustomization.yaml
+          git commit -m "chore: deploy frontend ${TAG}"
+          git pull --rebase origin main || true
+          git push origin main
