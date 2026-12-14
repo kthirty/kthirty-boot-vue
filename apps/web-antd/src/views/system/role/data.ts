@@ -4,6 +4,18 @@ import type { SystemRoleApi } from '#/api';
 
 import { $t } from '#/locales';
 
+export function useDataAuthFormSchema(): VbenFormSchema[] {
+  return [
+    {
+      component: 'Input',
+      fieldName: 'dataPermissionIds',
+      formItemClass: 'items-start',
+      label: $t('system.role.dataPermission'),
+      modelPropName: 'modelValue',
+    },
+  ];
+}
+
 export function useAuthorizeFormSchema(): VbenFormSchema[] {
   return [
     {
@@ -138,6 +150,11 @@ export function useColumns<T = SystemRoleApi.SystemRole>(
             icon: 'lucide:shield-check',
             text: $t('system.role.authorize'),
           },
+          {
+            code: 'dataPermission',
+            icon: 'lucide:database',
+            text: $t('system.role.dataPermission'),
+          },
           { code: 'edit', icon: 'lucide:square-pen' },
           { code: 'delete', icon: 'lucide:trash-2' },
         ],
@@ -146,7 +163,7 @@ export function useColumns<T = SystemRoleApi.SystemRole>(
       field: 'operation',
       fixed: 'right',
       title: $t('system.role.operation'),
-      width: 230,
+      width: 330,
     },
   ];
 }

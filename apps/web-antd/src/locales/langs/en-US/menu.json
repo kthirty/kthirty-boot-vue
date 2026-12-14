@@ -11,6 +11,7 @@
     "post": "Posts",
     "dept": "Departments",
     "menu": "Menus",
-    "dict": "Dictionaries"
+    "dict": "Dictionaries",
+    "dataPermission": "Data Permissions"
   }
 }

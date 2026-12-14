@@ -72,6 +72,17 @@ async function updateRolePermissions(
   });
 }
 
+async function getRoleDataPermissions(id: string) {
+  return requestClient.get<string[]>(`/sys/role/dataPermissions/${id}`);
+}
+
+async function updateRoleDataPermissions(id: string, dataPermissionIds: string[]) {
+  return requestClient.post('/sys/role/configDataPermissions', {
+    roleId: id,
+    dataPermissionIds,
+  });
+}
+
 /** 把一个角色授给多个用户，已有关联会被后端跳过 */
 async function addRoleUsers(roleId: string, userIds: string[]) {
   return requestClient.post('/sys/role/addLink', { roleId, userIds });
@@ -82,8 +93,10 @@ export {
   createRole,
   deleteRole,
   getRoleAllList,
+  getRoleDataPermissions,
   getRoleList,
   getRolePermissions,
   updateRole,
+  updateRoleDataPermissions,
   updateRolePermissions,
 };

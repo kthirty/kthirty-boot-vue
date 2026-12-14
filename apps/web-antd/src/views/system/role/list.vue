@@ -18,6 +18,7 @@ import { $t } from '#/locales';
 
 import { useColumns, useGridFormSchema } from './data';
 import AuthConfig from './modules/auth-config.vue';
+import DataAuth from './modules/data-auth.vue';
 import Form from './modules/form.vue';
 import GrantUser from './modules/grant-user.vue';
 
@@ -28,6 +29,11 @@ const [FormDrawer, formDrawerApi] = useVbenDrawer({
 
 const [AuthConfigDrawer, authConfigDrawerApi] = useVbenDrawer({
   connectedComponent: AuthConfig,
+  destroyOnClose: true,
+});
+
+const [DataAuthDrawer, dataAuthDrawerApi] = useVbenDrawer({
+  connectedComponent: DataAuth,
   destroyOnClose: true,
 });
 
@@ -97,6 +103,10 @@ function onActionClick(e: OnActionClickParams<SystemRoleApi.SystemRole>) {
   switch (e.code) {
     case 'authorize': {
       onAuthorize(e.row);
+      break;
+    }
+    case 'dataPermission': {
+      dataAuthDrawerApi.setData({ id: e.row.id }).open();
       break;
     }
     case 'delete': {
@@ -194,6 +204,7 @@ function onCreate() {
   <Page auto-content-height>
     <FormDrawer @success="onRefresh" />
     <AuthConfigDrawer />
+    <DataAuthDrawer />
     <GrantUserDrawer />
     <Grid :table-title="$t('system.role.list')">
       <template #toolbar-tools>
